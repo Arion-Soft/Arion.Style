@@ -10,7 +10,8 @@ namespace Arion.Style.Controls
         private static ModalDialog _modalDialog;
         private ModalDialogResult _result;
 
-        public ModalDialog(string message, string caption, ModalDialogButtons buttons, ModalDialogType type)
+        public ModalDialog(string message, string caption, ModalDialogButtons buttons, ModalDialogType type,
+            bool showCloseButton = true)
         {
             InitializeComponent();
 
@@ -18,6 +19,9 @@ namespace Arion.Style.Controls
             Caption = caption;
             Buttons = buttons;
             Type = type;
+
+            if (!showCloseButton)
+                BtnClose.Visibility = Visibility.Collapsed;
 
             switch (Buttons)
             {
@@ -112,12 +116,13 @@ namespace Arion.Style.Controls
 
         public static ModalDialogResult Show(string caption, string message = "", ModalDialogButtons buttons = ModalDialogButtons.Ok,
             ModalDialogType type = ModalDialogType.Info,
-            Window windowForBlur = null)
+            Window windowForBlur = null,
+            bool showCloseButton = true)
         {
             if (CheckExist()) return ModalDialogResult.Cancel;
             Application.Current.Dispatcher.Invoke(() =>
             {
-                _modalDialog = new ModalDialog(message, caption, buttons, type);
+                _modalDialog = new ModalDialog(message, caption, buttons, type, showCloseButton);
                 if (windowForBlur != null) windowForBlur.Effect = new BlurEffect { Radius = 3 };
                 _modalDialog.ShowDialog();
                 if (windowForBlur != null) windowForBlur.Effect = new BlurEffect { Radius = 0 };

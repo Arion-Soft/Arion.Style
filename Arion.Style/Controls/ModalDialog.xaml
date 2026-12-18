@@ -71,6 +71,7 @@
                 TextTrimming="CharacterEllipsis" />
 
             <Button
+                x:Name="BtnClose"
                 Grid.Row="0"
                 Grid.Column="1"
                 Width="24"
